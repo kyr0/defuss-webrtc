@@ -10,7 +10,7 @@ var/*
 tmp/*
 output/*
 input/*
-.agents/SWARM_STATUS.yaml
+.vae/SWARM_STATUS.yaml
 coverage/
 .cache/
 __pycache__/

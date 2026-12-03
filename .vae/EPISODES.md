@@ -26,3 +26,9 @@ Wrap: EVERY lead → test | .agents/VERIFY.py rule | one MEMORY line with BC, th
 2026-10-10T17:21:13Z s=870f0a59 DONE fp=9d74f8a8c05b cov=82.3% paths=.oxlintrc.json,README.md,ROADMAP.md,docs/README.md(+15)
 2026-10-10T17:21:13Z s=870f0a59 FINDING README.md:How it works T07 learn=none: diagram legibility is judged on the rendered image; no mechanical check
 2026-10-10T18:29:15Z s=870f0a59 DONE fp=3644ebb5b013 cov=82.3% paths=.oxlintrc.json,README.md,ROADMAP.md,docs/README.md(+16)
+2026-12-03T12:40:46Z s=ade869d8 FAIL prose
+2026-12-03T12:43:25Z s=ade869d8 DONE fp=2a197bc82d6f cov=82.3% paths=AGENTS.md,Makefile,README.md,conformance/signaling.test.mjs(+5)
+2026-12-03T12:43:25Z s=ade869d8 FINDING README.md:'another server, from an install of the package' learn=none: a docs command; the packed install was run by hand, and the pack test checks the file and export exist
+2026-12-03T12:43:25Z s=ade869d8 FINDING conformance/signaling.test.mjs:startLocalServer learn=none: message wording
+2026-12-03T12:43:25Z s=ade869d8 FINDING e2e/npm-pack.test.mjs + package.json files/exports learn=test: make e2e ran the pack test with the new file list and export
+2026-12-03T12:43:25Z s=ade869d8 FINDING .vae/VERIFY.py:CONFIG.prose.allow learn=none: a one-time layout migration

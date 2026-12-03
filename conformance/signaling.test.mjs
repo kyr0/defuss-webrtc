@@ -49,7 +49,8 @@ async function freePort() {
 
 async function startLocalServer() {
   const entry = fileURLToPath(new URL("../server/dist/index.js", import.meta.url));
-  if (!existsSync(entry)) throw new Error(`${entry} not found — run "npm --prefix server run build" first`);
+  // Installed from npm the suite has no server beside it: it then tests the server that E2E_BASE_URL names.
+  if (!existsSync(entry)) throw new Error(`${entry} not found — set E2E_BASE_URL to the server under test, or in this repository run "npm --prefix server run build" first`);
   const port = await freePort();
   child = spawn(process.execPath, [entry], {
     env: { ...process.env, PORT: String(port), SERVER_PASSWORD },

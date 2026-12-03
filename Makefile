@@ -101,7 +101,7 @@ lint: ## oxlint (warnings fail) + type check of the vercel package
 e2e: ## packed tarball in a clean consumer, protocol suite against the built server, chat app in real Chromium; reports in output/
 	@mkdir -p output/e2e
 	npm --prefix server run build
-	node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=output/e2e/node.xml e2e/*.test.mjs
+	node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=output/e2e/node.xml e2e/*.test.mjs conformance/*.test.mjs
 	npm run test:browser
 
 # What CI runs; the gate runs the same verbs one by one and fails while verify skips any. Fail-fast order: cheapest first.
