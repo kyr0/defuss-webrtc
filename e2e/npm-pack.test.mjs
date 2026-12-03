@@ -52,7 +52,9 @@ describe("npm pack tarball", () => {
     ]) {
       assert.ok(files.includes(required), `tarball is missing ${required}`);
     }
-    assert.ok(files.every((file) => /^(dist\/|README\.md$|SKILL\.md$|ARCH\.md$|LICENSE$|package\.json$)/.test(file)),
+    // The conformance suite ships so that other servers can run it (defuss-webrtc/conformance); no other test does.
+    assert.ok(files.includes("conformance/signaling.test.mjs"), "tarball is missing the conformance suite");
+    assert.ok(files.every((file) => /^(dist\/|README\.md$|SKILL\.md$|ARCH\.md$|LICENSE$|package\.json$|conformance\/signaling\.test\.mjs$)/.test(file)),
       `unexpected files in tarball: ${files.join(", ")}`);
     assert.ok(!files.some((file) => /^(src|tests|e2e|server|vercel|docs|node_modules)\//.test(file)), "sources or dev files leaked into the tarball");
   });

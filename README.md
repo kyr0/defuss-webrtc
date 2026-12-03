@@ -399,18 +399,21 @@ The library tests cover a strict TypeScript build, deterministic convergence, OR
 
 ### Signaling server end-to-end tests
 
-`e2e/signaling.test.mjs` is one protocol conformance suite (dependency-free, `node:test` + `fetch`) that runs against **any** signaling server over real HTTP. It asserts exact statuses, error codes and messages, so passing on two targets means they behave identically:
+`conformance/signaling.test.mjs` is one protocol conformance suite (dependency-free, `node:test` + `fetch`) that runs against **any** signaling server over real HTTP. It asserts exact statuses, error codes and messages, so passing on two targets means they behave identically. The package ships it as `defuss-webrtc/conformance`, so another implementation of the protocol runs the same version from its install:
 
 ```sh
 npm run test:e2e                          # builds and spawns the local Express server (with a server password)
 E2E_SERVER_PASSWORD= npm run test:e2e     # ... as an open server
 
 E2E_BASE_URL=https://defuss-webrtc.vercel.app npm run test:e2e:remote   # any deployment
+
+# another server, from an install of the package; the path is absolute because node --test skips node_modules in relative ones
+E2E_BASE_URL=http://127.0.0.1:8787 node --test "$PWD/node_modules/defuss-webrtc/conformance/signaling.test.mjs"
 ```
 
 | Variable | Meaning |
 | --- | --- |
-| `E2E_BASE_URL` | Target origin. Unset: spawn the local Express server from `server/dist`. |
+| `E2E_BASE_URL` | Target origin. Unset: spawn the local Express server from `server/dist`, which exists only in this repository. |
 | `E2E_SERVER_PASSWORD` | The target's server password, if it has one (enables the server-password tests). Locally: the password the spawned server gets; `""` spawns an open server. |
 | `E2E_VERCEL_BYPASS` | "Protection Bypass for Automation" secret, for Vercel deployments behind Deployment Protection. |
 

@@ -27,7 +27,9 @@ CONFIG = {
     "arch": {"exclude": []},       # folder globs exempt from ARCH.md coverage; False drops it
     # Changed package.json: packageManager, description, license, author; new packages also type, linter, library build.
     "package": {"manager": "bun", "type": "module", "lint": "oxlint", "library_build": "pkgroll"},  # False disables
-    "prose": {"allow": {}, "phrases": []},
+    # The README's feature list keeps its emoji markers, the house style of the restyle in 220508f.
+    # The pinned VAE scaffold uses its documented sequence operator in the managed agent block.
+    "prose": {"allow": {"AGENTS.md": "\u2192", "README.md": "\U0001f4e8\U0001f4c1\U0001f6f0\U0001f500\U0001f578\U0001f512\U0001fab6\U0001f9ea\ufe0f"}, "phrases": []},
 }
 
 # Deterministic invariants only; no semantic guesses.

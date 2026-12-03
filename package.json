@@ -1,6 +1,6 @@
 {
   "name": "defuss-webrtc",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "WebRTC data channels with out-of-band or server-based signaling, plus schema-aware CRDT state synchronization for defuss.",
   "type": "module",
   "license": "MIT",
@@ -35,6 +35,9 @@
     "./crdt": {
       "types": "./dist/crdt/index.d.ts",
       "default": "./dist/crdt/index.js"
+    },
+    "./conformance": {
+      "default": "./conformance/signaling.test.mjs"
     }
   },
   "module": "./dist/index.js",
@@ -44,7 +47,8 @@
     "README.md",
     "SKILL.md",
     "ARCH.md",
-    "LICENSE"
+    "LICENSE",
+    "conformance/signaling.test.mjs"
   ],
   "engines": {
     "node": ">=20"
@@ -55,8 +59,8 @@
     "build": "tsc -p tsconfig.json",
     "test": "tsc -p tsconfig.json && node --test tests/*.test.mjs",
     "check": "rm -rf ./dist && tsc -p tsconfig.json && node --test tests/*.test.mjs",
-    "test:e2e": "npm --prefix server run build && node --test 'e2e/*.test.mjs'",
-    "test:e2e:remote": "node --test 'e2e/*.test.mjs'",
+    "test:e2e": "npm --prefix server run build && node --test 'e2e/*.test.mjs' 'conformance/*.test.mjs'",
+    "test:e2e:remote": "node --test conformance/signaling.test.mjs",
     "test:browser": "playwright test",
     "prepublishOnly": "tsc -p tsconfig.json && node --test tests/*.test.mjs"
   },
